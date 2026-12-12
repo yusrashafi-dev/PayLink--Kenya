@@ -77,3 +77,19 @@ tr:last-child td { border-bottom: 0; }
   .grid-2 { grid-template-columns: 1fr; }
   .panel { overflow-x: auto; }
 }
+
+.signature {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 40, 22, .85);
+  color: #fff;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  z-index: 10;
+}
+.signature b { color: #7be0a0; }

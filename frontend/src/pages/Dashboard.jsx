@@ -15,6 +15,16 @@ export default function Dashboard() {
     business: '', title: '', description: '', amount: '',
   });
 
+  // If the login has expired, send the user back to the login page
+  const handleError = (err, fallback) => {
+    if (err.response?.status === 401) {
+      localStorage.clear();
+      navigate('/login');
+      return;
+    }
+    setMessage(fallback);
+  };
+
   const load = async () => {
     try {
       const [d, b, l] = await Promise.all([
@@ -26,10 +36,7 @@ export default function Dashboard() {
       setBusinesses(b.data);
       setLinks(l.data);
     } catch (err) {
-      if (err.response?.status === 401) {
-        localStorage.clear();
-        navigate('/login');
-      }
+      handleError(err, 'Could not load your data. Is the server running?');
     }
   };
 
@@ -43,7 +50,7 @@ export default function Dashboard() {
       setMessage('Business added.');
       load();
     } catch (err) {
-      setMessage(JSON.stringify(err.response?.data || 'Could not add business.'));
+      handleError(err, 'Could not add the business. Check the details and try again.');
     }
   };
 
@@ -55,7 +62,7 @@ export default function Dashboard() {
       setMessage('Payment link created.');
       load();
     } catch (err) {
-      setMessage(JSON.stringify(err.response?.data || 'Could not create link.'));
+      handleError(err, 'Could not create the link. Check the details and try again.');
     }
   };
 

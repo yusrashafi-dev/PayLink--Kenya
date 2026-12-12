@@ -14,8 +14,12 @@ export default function Login() {
       localStorage.setItem('access', data.access);
       localStorage.setItem('refresh', data.refresh);
       navigate('/dashboard');
-    } catch {
-      setError('Wrong username or password.');
+    } catch (err) {
+      if (err.response?.status === 401) {
+        setError('Wrong username or password.');
+      } else {
+        setError('Server problem. Please try again.');
+      }
     }
   };
 
